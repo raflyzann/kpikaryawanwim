@@ -48,6 +48,7 @@ declare
   v_piket       jsonb;
   v_kehadiran   jsonb;
   v_seragam     jsonb;
+  v_cuti        jsonb;
 begin
   v_sess := public._kpi_require_session(p_token);
   v_uid  := v_sess ->> 'user_id';
@@ -121,12 +122,30 @@ begin
     from public."Seragam" s
     where v_full_access or s."User_ID" = v_uid;
 
+  select coalesce(jsonb_agg(
+           jsonb_build_object(
+             'Cuti_ID',          c."Cuti_ID",
+             'User_ID',          c."User_ID",
+             'Jenis',            c."Jenis",
+             'Tanggal_Mulai',    to_char(c."Tanggal_Mulai", 'YYYY-MM-DD'),
+             'Tanggal_Selesai',  to_char(c."Tanggal_Selesai", 'YYYY-MM-DD'),
+             'Jumlah_Hari',      c."Jumlah_Hari",
+             'Keterangan',       c."Keterangan",
+             'Status',           c."Status",
+             'Catatan_Admin',    c."Catatan_Admin"
+           ) order by c."Tanggal_Mulai" desc, c."Cuti_ID"
+         ), '[]'::jsonb)
+    into v_cuti
+  from public."Cuti" c
+  where v_full_access or c."User_ID" = v_uid;
+
   return jsonb_build_object(
     'users',     v_users,
     'jobdesk',   v_jobdesk,
     'piket',     v_piket,
     'kehadiran', v_kehadiran,
-    'seragam',   v_seragam
+    'seragam',   v_seragam,
+    'cuti',      v_cuti
   );
 end;
 $$;

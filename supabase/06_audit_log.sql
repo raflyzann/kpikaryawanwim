@@ -61,12 +61,14 @@ begin
     v_new ->> 'Schedule_ID',
     v_new ->> 'Kehadiran_ID',
     v_new ->> 'Seragam_ID',
+    v_new ->> 'Cuti_ID',
     v_new ->> 'User_ID',
     v_new ->> 'Key',
     v_old ->> 'Task_ID',
     v_old ->> 'Schedule_ID',
     v_old ->> 'Kehadiran_ID',
     v_old ->> 'Seragam_ID',
+    v_old ->> 'Cuti_ID',
     v_old ->> 'User_ID',
     v_old ->> 'Key'
   );
@@ -91,7 +93,7 @@ do $$
 declare
   t text;
 begin
-  foreach t in array array['Users', 'Jobdesk', 'Piket', 'Kehadiran', 'Seragam', 'Config'] loop
+  foreach t in array array['Users', 'Jobdesk', 'Piket', 'Kehadiran', 'Seragam', 'Config', 'Cuti'] loop
     execute format('drop trigger if exists trg_%1$s_audit on public.%1$I', t);
     execute format(
       'create trigger trg_%1$s_audit

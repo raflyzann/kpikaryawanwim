@@ -141,6 +141,13 @@
                 <span>Riwayat Aktivitas</span>
             </button>
 
+            <button type="button" id="navUserCuti"
+                class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 transition-colors user-only hidden"
+                onclick="switchView('viewUserCuti', this)">
+                <i class="fa-solid fa-calendar-days w-5 text-center"></i>
+                <span>Pengajuan Cuti</span>
+            </button>
+
             <p
                 class="px-3 text-[11px] uppercase tracking-wider text-wahdah-300 font-semibold mt-6 mb-2 admin-only hidden">
                 Menu Admin</p>
@@ -153,6 +160,13 @@
                 onclick="switchView('viewAdminDashboard', this)">
                 <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
                 <span>Antrean Persetujuan</span>
+            </button>
+
+            <button type="button" id="navAdminCuti"
+                class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 transition-colors admin-only hidden"
+                onclick="switchView('viewAdminCuti', this)">
+                <i class="fa-solid fa-calendar-days w-5 text-center"></i>
+                <span>Persetujuan Cuti</span>
             </button>
 
             <button type="button" id="navAdminHistory"
@@ -184,7 +198,7 @@
             </button>
 
             <button type="button" id="navLeaderboard"
-                class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 transition-colors admin-only hidden"
+                class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 transition-colors admin-only operator-only hidden"
                 onclick="switchView('viewLeaderboard', this)">
                 <i class="fa-solid fa-ranking-star w-5 text-center"></i>
                 <span>Poin Laporan Kinerja</span>
@@ -691,12 +705,184 @@
                 </div>
             </section>
 
+            <!-- ================= VIEW: KARYAWAN (PENGAJUAN CUTI) ================= -->
+            <section id="viewUserCuti" class="view-section hidden view-fade max-w-5xl mx-auto space-y-6">
+                <!-- Card 1: Sisa Kuota Cuti Tahunan -->
+                <div class="bg-white rounded-2xl shadow-soft border border-wahdah-100 p-5 md:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-wahdah-100 gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-wahdah-50 text-wahdah-600 flex items-center justify-center text-base border border-wahdah-100">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-wahdah-900 leading-tight">Sisa Kuota Cuti Tahunan <span id="userKuotaTahunLabel">2026</span></h3>
+                                <p class="text-[11px] text-wahdah-500">Jatah otomatis default 12 hari/tahun. Hanya jenis "Cuti Tahunan" yang disetujui yang memotong kuota.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-semibold text-wahdah-700">Tahun:</label>
+                            <select id="userKuotaFilterTahun" onchange="loadUserKuotaCuti(this.value)"
+                                class="rounded-lg border border-wahdah-200 px-2.5 py-1 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white font-medium">
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-wahdah-50/60 rounded-xl p-4 border border-wahdah-100/80 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-wahdah-600/10 text-wahdah-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-semibold text-wahdah-600 uppercase tracking-wide">Jatah Tahunan</p>
+                                <p class="text-xl font-bold text-wahdah-950"><span id="userKuotaJatah">12</span> <span class="text-xs font-normal text-wahdah-500">Hari</span></p>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50/60 rounded-xl p-4 border border-amber-100 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-semibold text-amber-700 uppercase tracking-wide">Cuti Terpakai</p>
+                                <p class="text-xl font-bold text-amber-950"><span id="userKuotaTerpakai">0</span> <span class="text-xs font-normal text-amber-600">Hari</span></p>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50/60 rounded-xl p-4 border border-emerald-100 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide">Sisa Kuota</p>
+                                <p class="text-xl font-bold text-emerald-950"><span id="userKuotaSisa">12</span> <span class="text-xs font-normal text-emerald-600">Hari</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Form Ajukan Cuti -->
+                <div class="bg-white rounded-2xl shadow-soft border border-wahdah-100 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex items-center gap-2">
+                        <i class="fa-solid fa-file-signature text-wahdah-600"></i>
+                        <h3 class="text-sm font-bold text-wahdah-900">Ajukan Cuti Baru</h3>
+                    </div>
+
+                    <form id="formAjukanCuti" class="p-5 md:p-6 space-y-4" onsubmit="handleAjukanCuti(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Jenis Cuti <span class="text-red-500">*</span></label>
+                                <select id="cutiJenis" required onchange="updateCutiDaysPreview()"
+                                    class="w-full rounded-xl border border-wahdah-200 px-3.5 py-2.5 text-xs focus:ring-2 focus:ring-wahdah-400 focus:border-wahdah-400 outline-none bg-white">
+                                    <option value="Cuti Tahunan">Cuti Tahunan (Potong Kuota)</option>
+                                    <option value="Sakit">Sakit (Tidak Potong Kuota)</option>
+                                    <option value="Izin">Izin (Tidak Potong Kuota)</option>
+                                    <option value="Lainnya">Lainnya (Tidak Potong Kuota)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Tanggal Mulai <span class="text-red-500">*</span></label>
+                                <input type="date" id="cutiTglMulai" required onchange="updateCutiDaysPreview()"
+                                    class="w-full rounded-xl border border-wahdah-200 px-3.5 py-2.5 text-xs focus:ring-2 focus:ring-wahdah-400 focus:border-wahdah-400 outline-none bg-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Tanggal Selesai <span class="text-red-500">*</span></label>
+                                <input type="date" id="cutiTglSelesai" required onchange="updateCutiDaysPreview()"
+                                    class="w-full rounded-xl border border-wahdah-200 px-3.5 py-2.5 text-xs focus:ring-2 focus:ring-wahdah-400 focus:border-wahdah-400 outline-none bg-white">
+                            </div>
+                        </div>
+
+                        <!-- Live info box terhitung hari -->
+                        <div id="cutiDaysPreviewBox" class="p-3 rounded-xl bg-wahdah-50/70 border border-wahdah-100 flex items-center justify-between text-xs">
+                            <span class="text-wahdah-700 font-medium flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock text-wahdah-500"></i> Durasi Cuti Dihitung:
+                            </span>
+                            <span id="cutiJumlahHariBadge" class="font-bold text-wahdah-900 bg-white px-2.5 py-1 rounded-lg border border-wahdah-200 shadow-softer">
+                                1 Hari
+                            </span>
+                        </div>
+                        <div id="cutiWarningQuota" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-500 shrink-0"></i>
+                            <span id="cutiWarningQuotaText">Perhatian: Durasi pengajuan ini melebihi sisa kuota Cuti Tahunan Anda.</span>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label class="block text-xs font-semibold text-wahdah-700">Keterangan / Alasan Cuti <span class="text-red-500">*</span></label>
+                                <span id="cutiKeteranganCount" class="text-[11px] text-wahdah-400">0 / 500 karakter</span>
+                            </div>
+                            <textarea id="cutiKeterangan" required minlength="5" maxlength="500" rows="3"
+                                placeholder="Contoh: Mengajukan cuti tahunan untuk keperluan keluarga di luar kota..."
+                                oninput="updateCutiCharCount(this)"
+                                class="w-full rounded-xl border border-wahdah-200 px-4 py-2.5 text-xs focus:ring-2 focus:ring-wahdah-400 focus:border-wahdah-400 outline-none bg-white transition-shadow"></textarea>
+                        </div>
+
+                        <div class="flex justify-end pt-2">
+                            <button type="submit" id="btnSubmitAjukanCuti"
+                                class="w-full sm:w-auto bg-wahdah-600 hover:bg-wahdah-700 text-white font-medium text-xs rounded-xl px-6 py-2.5 transition-colors shadow-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Ajukan Cuti</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Card 3: Riwayat Pengajuan Cuti Saya -->
+                <div class="bg-white rounded-2xl shadow-soft border border-wahdah-100 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <h3 class="text-sm font-bold text-wahdah-900 flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-wahdah-600"></i> Riwayat Pengajuan Cuti Saya
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs text-wahdah-600 font-medium">Status:</span>
+                                <select id="filterUserCutiStatus" onchange="paginationState.userCuti.page = 1; renderUserCuti()"
+                                    class="rounded-lg border border-wahdah-200 px-2.5 py-1 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
+                                    <option value="ALL">Semua Status</option>
+                                    <option value="Pending">Pending (Menunggu)</option>
+                                    <option value="Approved">Disetujui</option>
+                                    <option value="Rejected">Ditolak</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs text-wahdah-600 font-medium">Tahun:</span>
+                                <select id="filterUserCutiTahun" onchange="paginationState.userCuti.page = 1; renderUserCuti()"
+                                    class="rounded-lg border border-wahdah-200 px-2.5 py-1 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto min-h-[200px]">
+                        <table class="w-full text-sm">
+                            <thead class="bg-wahdah-50 border-b border-wahdah-100">
+                                <tr class="text-wahdah-700 text-xs uppercase tracking-wide">
+                                    <th class="text-left font-semibold px-4 py-3.5 whitespace-nowrap">Jenis</th>
+                                    <th class="text-left font-semibold px-4 py-3.5 whitespace-nowrap">Tanggal Cuti</th>
+                                    <th class="text-center font-semibold px-3 py-3.5 whitespace-nowrap">Durasi</th>
+                                    <th class="text-left font-semibold px-4 py-3.5 min-w-[200px]">Keterangan</th>
+                                    <th class="text-center font-semibold px-3 py-3.5 whitespace-nowrap">Status</th>
+                                    <th class="text-left font-semibold px-4 py-3.5 min-w-[150px]">Catatan Admin</th>
+                                    <th class="text-center font-semibold px-3 py-3.5 whitespace-nowrap">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-cuti-tbody" class="divide-y divide-wahdah-50 bg-white">
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="user-cuti-pagination" class="flex items-center justify-between px-5 py-3 border-t border-wahdah-100 bg-white"></div>
+                </div>
+            </section>
+
+
             <!-- ================= VIEW: ADMIN (ANTREAN PERSETUJUAN) ================= -->
             <section id="viewAdminDashboard" class="view-section hidden view-fade max-w-6xl mx-auto space-y-6">
                 <div class="bg-white rounded-2xl shadow-soft border border-wahdah-100 overflow-hidden">
                     <div
-                        class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-2">
+                        class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex flex-col gap-3">
+                        <div class="flex items-center justify-between sm:justify-start gap-2">
                             <h3 class="text-sm font-bold text-wahdah-900 flex items-center gap-2">
                                 <i class="fa-solid fa-clipboard-list text-wahdah-600"></i> Menunggu Persetujuan
                             </h3>
@@ -704,11 +890,11 @@
                                 id="adminPendingCount">0</span>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-                            <div class="flex items-center gap-2 w-full sm:w-auto">
-                                <i class="fa-solid fa-filter text-wahdah-400 text-xs"></i>
+                        <div class="flex flex-col md:flex-row gap-3 items-end">
+                            <div class="flex-1 w-full">
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Jenis Laporan</label>
                                 <select id="adminQueueFilterJenis"
-                                    class="w-full sm:w-40 text-xs border border-wahdah-200 rounded-lg px-2 py-1.5 focus:ring-1 focus:ring-wahdah-400 outline-none bg-white"
+                                    class="w-full text-xs border border-wahdah-200 rounded-lg px-2 py-2 focus:ring-1 focus:ring-wahdah-400 outline-none bg-white"
                                     onchange="paginationState.adminQueue.page = 1; adminQueueSelectedIds.clear(); renderAdminQueue()">
                                     <option value="ALL">Semua Laporan</option>
                                     <option value="Task">Laporan Tugas</option>
@@ -716,24 +902,27 @@
                                     <option value="Piket">Laporan Piket</option>
                                 </select>
                             </div>
-                            <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <div class="flex-1 w-full">
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Progres</label>
                                 <select id="adminQueueFilterProgres"
-                                    class="w-full sm:w-40 text-xs border border-wahdah-200 rounded-lg px-2 py-1.5 focus:ring-1 focus:ring-wahdah-400 outline-none bg-white"
+                                    class="w-full text-xs border border-wahdah-200 rounded-lg px-2 py-2 focus:ring-1 focus:ring-wahdah-400 outline-none bg-white"
                                     onchange="paginationState.adminQueue.page = 1; adminQueueSelectedIds.clear(); renderAdminQueue()">
                                     <option value="ALL">Semua Progres</option>
                                     <option value="Selesai">Selesai</option>
                                     <option value="Belum Selesai">Belum Selesai</option>
                                 </select>
                             </div>
-                            <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <div class="flex-1 w-full">
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Nama Karyawan</label>
                                 <select id="adminQueueFilterNama"
-                                    class="w-full sm:w-48 text-xs border border-wahdah-200 rounded-lg px-2 py-1.5 focus:ring-1 focus:ring-wahdah-400 outline-none bg-white"
+                                    class="w-full text-xs border border-wahdah-200 rounded-lg px-2 py-2 focus:ring-1 focus:ring-wahdah-400 outline-none bg-white"
                                     onchange="paginationState.adminQueue.page = 1; adminQueueSelectedIds.clear(); renderAdminQueue()">
                                     <option value="ALL">Semua Karyawan</option>
                                 </select>
                             </div>
-                            <div class="flex items-center gap-2 w-full sm:w-auto">
-                                <div class="relative w-full sm:w-48">
+                            <div class="flex-1 w-full">
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Cari Aktivitas</label>
+                                <div class="relative">
                                     <i
                                         class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-wahdah-400 text-xs"></i>
                                     <input type="text" id="adminQueueFilterSearch"
@@ -745,6 +934,26 @@
                                         id="adminQueueFilterSearchClear">&times;</button>
                                 </div>
                             </div>
+                            <div class="flex-1 w-full">
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Mulai Tanggal</label>
+                                <input type="date" id="aqFilterStart"
+                                    class="w-full rounded-lg border border-wahdah-200 px-3 py-1.5 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
+                            </div>
+                            <div class="flex-1 w-full">
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Sampai Tanggal</label>
+                                <input type="date" id="aqFilterEnd"
+                                    class="w-full rounded-lg border border-wahdah-200 px-3 py-1.5 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
+                            </div>
+                            <button type="button"
+                                class="w-full md:w-auto bg-wahdah-600 hover:bg-wahdah-700 text-white font-medium text-xs rounded-lg px-4 py-2 transition-colors shadow-sm"
+                                onclick="paginationState.adminQueue.page = 1; adminQueueSelectedIds.clear(); renderAdminQueue()">
+                                Terapkan
+                            </button>
+                            <button type="button"
+                                class="w-full md:w-auto bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium text-xs rounded-lg px-4 py-2 transition-colors border border-gray-200"
+                                onclick="resetAdminQueueFilter()">
+                                Reset
+                            </button>
                         </div>
                     </div>
 
@@ -791,6 +1000,143 @@
                         class="flex items-center justify-between px-5 py-3 border-t border-wahdah-100 bg-white"></div>
                 </div>
             </section>
+
+            <!-- ================= VIEW: ADMIN (PERSETUJUAN CUTI) ================= -->
+            <section id="viewAdminCuti" class="view-section hidden view-fade max-w-6xl mx-auto space-y-6">
+                <!-- Card 1: Menunggu Persetujuan Cuti (Pending) -->
+                <div class="bg-white rounded-2xl shadow-soft border border-wahdah-100 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-sm font-bold text-wahdah-900 flex items-center gap-2">
+                                <i class="fa-solid fa-hourglass-half text-amber-500"></i> Menunggu Persetujuan Cuti
+                            </h3>
+                            <span id="adminPendingCutiCount" class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto min-h-[160px]">
+                        <table class="w-full text-sm">
+                            <thead class="bg-wahdah-50 border-b border-wahdah-100">
+                                <tr class="text-wahdah-700 text-xs uppercase tracking-wide">
+                                    <th class="text-left font-semibold px-4 py-3.5 whitespace-nowrap">Karyawan</th>
+                                    <th class="text-left font-semibold px-3 py-3.5 whitespace-nowrap">Jenis</th>
+                                    <th class="text-left font-semibold px-3 py-3.5 whitespace-nowrap">Tanggal (Mulai - Selesai)</th>
+                                    <th class="text-center font-semibold px-3 py-3.5 whitespace-nowrap">Hari</th>
+                                    <th class="text-left font-semibold px-4 py-3.5 min-w-[220px]">Keterangan</th>
+                                    <th class="text-center font-semibold px-4 py-3.5 whitespace-nowrap w-36">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-cuti-pending-tbody" class="divide-y divide-wahdah-50 bg-white">
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Card 2: Riwayat Seluruh Cuti -->
+                <div class="bg-white rounded-2xl shadow-soft border border-wahdah-100 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex flex-col gap-3">
+                        <h3 class="text-sm font-bold text-wahdah-900 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-wahdah-600"></i> Riwayat Seluruh Cuti Karyawan
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1">Karyawan</label>
+                                <select id="filterAdminCutiUser" onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
+                                    class="w-full rounded-lg border border-wahdah-200 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
+                                    <option value="ALL">Semua Karyawan</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1">Jenis Cuti</label>
+                                <select id="filterAdminCutiJenis" onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
+                                    class="w-full rounded-lg border border-wahdah-200 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
+                                    <option value="ALL">Semua Jenis</option>
+                                    <option value="Cuti Tahunan">Cuti Tahunan</option>
+                                    <option value="Sakit">Sakit</option>
+                                    <option value="Izin">Izin</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1">Status</label>
+                                <select id="filterAdminCutiStatus" onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
+                                    class="w-full rounded-lg border border-wahdah-200 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
+                                    <option value="ALL">Semua Status</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Approved">Approved (Disetujui)</option>
+                                    <option value="Rejected">Rejected (Ditolak)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1">Tahun</label>
+                                <select id="filterAdminCutiTahun" onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
+                                    class="w-full rounded-lg border border-wahdah-200 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto min-h-[250px]">
+                        <table class="w-full text-sm">
+                            <thead class="bg-wahdah-50 border-b border-wahdah-100">
+                                <tr class="text-wahdah-700 text-xs uppercase tracking-wide">
+                                    <th class="text-left font-semibold px-4 py-3.5 whitespace-nowrap">Karyawan</th>
+                                    <th class="text-left font-semibold px-3 py-3.5 whitespace-nowrap">Jenis</th>
+                                    <th class="text-left font-semibold px-3 py-3.5 whitespace-nowrap">Tanggal (Mulai - Selesai)</th>
+                                    <th class="text-center font-semibold px-3 py-3.5 whitespace-nowrap">Hari</th>
+                                    <th class="text-left font-semibold px-4 py-3.5 min-w-[200px]">Keterangan</th>
+                                    <th class="text-center font-semibold px-3 py-3.5 whitespace-nowrap">Status</th>
+                                    <th class="text-left font-semibold px-4 py-3.5 min-w-[150px]">Catatan Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-cuti-history-tbody" class="divide-y divide-wahdah-50 bg-white">
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="admin-cuti-pagination" class="flex items-center justify-between px-5 py-3 border-t border-wahdah-100 bg-white"></div>
+                </div>
+
+                <!-- Card 3: Kuota Cuti Tahunan Karyawan -->
+                <div class="bg-white rounded-2xl shadow-soft border border-wahdah-100 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-wahdah-900 flex items-center gap-2">
+                                <i class="fa-solid fa-users-viewfinder text-wahdah-600"></i> Kuota Cuti Tahunan Karyawan
+                            </h3>
+                            <p class="text-[11px] text-wahdah-500">Jatah & pemakaian kuota per-karyawan (Role: User) pada tahun berjalan.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-semibold text-wahdah-700">Tahun:</label>
+                            <select id="filterAdminKuotaTahun" onchange="loadAdminKuotaCuti(this.value)"
+                                class="rounded-lg border border-wahdah-200 px-3 py-1.5 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white font-medium">
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-wahdah-50 border-b border-wahdah-100">
+                                <tr class="text-wahdah-700 text-xs uppercase tracking-wide">
+                                    <th class="text-left font-semibold px-4 py-3.5">Karyawan</th>
+                                    <th class="text-center font-semibold px-4 py-3.5 whitespace-nowrap">Jatah Kuota</th>
+                                    <th class="text-center font-semibold px-4 py-3.5 whitespace-nowrap">Terpakai</th>
+                                    <th class="text-center font-semibold px-4 py-3.5 whitespace-nowrap">Sisa Kuota</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-kuota-cuti-tbody" class="divide-y divide-wahdah-50 bg-white">
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
 
             <!-- ================= VIEW: ADMIN (RIWAYAT KINERJA) ================= -->
             <section id="viewAdminHistory" class="view-section hidden view-fade max-w-6xl mx-auto space-y-6">
@@ -1678,7 +2024,7 @@
         // ==========================================
         // 1. STATE & INISIALISASI
         // ==========================================
-        let db = { users: [], jobdesk: [], piket: [], kehadiran: [], seragam: [] };
+        let db = { users: [], jobdesk: [], piket: [], kehadiran: [], seragam: [], cuti: [] };
         let currentUser = null;
         let sessionToken = null; // token sesi dari server, dikirim di setiap aksi penting
 
@@ -1713,7 +2059,7 @@
             clearStoredSession(); // sesi tersimpan juga dibuang, jangan dipakai lagi
             sessionToken = null;
             currentUser = null;
-            db = { users: [], jobdesk: [], piket: [], kehadiran: [], seragam: [] };
+            db = { users: [], jobdesk: [], piket: [], kehadiran: [], seragam: [], cuti: [] };
 
             // Tutup overlay loading bila sedang tampil (mis. saat memulihkan sesi
             // di loadData), supaya halaman login tidak tertutup spinner.
@@ -1855,8 +2201,10 @@
 
         const paginationState = {
             userHistory: { page: 1, pageSize: 10 },
+            userCuti: { page: 1, pageSize: 10 },
             adminQueue: { page: 1, pageSize: 10 },
             adminHistory: { page: 1, pageSize: 10 },
+            adminCuti: { page: 1, pageSize: 10 },
             penugasanHistory: { page: 1, pageSize: 10 },
             leaderboard: { page: 1, pageSize: 10 },
             kehadiranBoard: { page: 1, pageSize: 10 },
@@ -1979,6 +2327,10 @@
                 seragam: [
                     { Seragam_ID: 'SRG-1', User_ID: 'user@mail.com', Tanggal: today, Nilai: 2, Rincian: { rapi_lengkap: true, parkir: false, alas_kaki: false } },
                     { Seragam_ID: 'SRG-2', User_ID: 'budi@mail.com', Tanggal: today, Nilai: 0, Rincian: { rapi_lengkap: false, parkir: false, alas_kaki: false } }
+                ],
+                cuti: [
+                    { Cuti_ID: 'CTI-1', User_ID: 'user@mail.com', Jenis: 'Cuti Tahunan', Tanggal_Mulai: today, Tanggal_Selesai: today, Jumlah_Hari: 1, Keterangan: 'Keperluan mendesak keluarga', Status: 'Approved', Catatan_Admin: null },
+                    { Cuti_ID: 'CTI-2', User_ID: 'budi@mail.com', Jenis: 'Cuti Tahunan', Tanggal_Mulai: today, Tanggal_Selesai: today, Jumlah_Hari: 2, Keterangan: 'Acara keluarga di kampung', Status: 'Pending', Catatan_Admin: null }
                 ]
             };
         }
@@ -2624,7 +2976,7 @@
             }
             currentUser = null;
             sessionToken = null;
-            db = { users: [], jobdesk: [], piket: [], kehadiran: [], seragam: [] };
+            db = { users: [], jobdesk: [], piket: [], kehadiran: [], seragam: [], cuti: [] };
             document.getElementById('sidebarUserName').textContent = 'Belum Login';
             document.getElementById('sidebarUserRole').textContent = '-';
             document.getElementById('btnLogout').classList.add('hidden');
@@ -2697,6 +3049,19 @@
             }
             if (viewId === 'viewUserHistory') {
                 resetUserHistoryFilter();
+            }
+            if (viewId === 'viewUserCuti') {
+                paginationState.userCuti.page = 1;
+                initUserCutiForm();
+                loadUserKuotaCuti();
+                renderUserCuti();
+            }
+            if (viewId === 'viewAdminCuti') {
+                paginationState.adminCuti.page = 1;
+                populateAdminCutiUserDropdown();
+                loadAdminKuotaCuti();
+                renderAdminPendingCuti();
+                renderAdminCuti();
             }
             if (viewId === 'viewAdminDashboard') {
                 paginationState.adminQueue.page = 1;
@@ -2783,6 +3148,15 @@
                     break;
                 case 'viewAdminKelolaKaryawan':
                     renderKelolaKaryawan();
+                    break;
+                case 'viewUserCuti':
+                    loadUserKuotaCuti();
+                    renderUserCuti();
+                    break;
+                case 'viewAdminCuti':
+                    loadAdminKuotaCuti();
+                    renderAdminPendingCuti();
+                    renderAdminCuti();
                     break;
             }
         }
@@ -3888,6 +4262,16 @@
             Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: msg, showConfirmButton: false, timer: 1500 });
         }
 
+        function resetAdminQueueFilter() {
+            const startEl = document.getElementById('aqFilterStart');
+            const endEl = document.getElementById('aqFilterEnd');
+            if (startEl) startEl.value = '';
+            if (endEl) endEl.value = '';
+            paginationState.adminQueue.page = 1;
+            adminQueueSelectedIds.clear();
+            renderAdminQueue();
+        }
+
         function renderAdminQueue() {
             const tbody = document.getElementById('admin-queue-tbody');
             const filterJenisEl = document.getElementById('adminQueueFilterJenis');
@@ -3897,13 +4281,20 @@
             const filterProgres = filterProgresEl ? filterProgresEl.value : 'ALL';
             const searchEl = document.getElementById('adminQueueFilterSearch');
             const searchText = searchEl ? searchEl.value.trim().toLowerCase() : '';
+            const startDateStr = document.getElementById('aqFilterStart') ? document.getElementById('aqFilterStart').value : '';
+            const endDateStr = document.getElementById('aqFilterEnd') ? document.getElementById('aqFilterEnd').value : '';
+
+            let startDate = startDateStr ? new Date(startDateStr) : new Date('2000-01-01');
+            let endDate = endDateStr ? new Date(endDateStr) : new Date('2100-01-01');
+            endDate.setHours(23, 59, 59, 999);
 
             let queue = [];
             let _seq = 0;
 
             if (filterJenis === 'ALL' || filterJenis === 'Task' || filterJenis === 'Penugasan') {
                 db.jobdesk.filter(t => t.Status === 'Pending').forEach(t => {
-                    if ((filterUserId === 'ALL' || t.User_ID === filterUserId) && (filterProgres === 'ALL' || (t.Status_Kerja || 'Selesai') === filterProgres)) {
+                    let itemDate = new Date(t.Tanggal);
+                    if (itemDate >= startDate && itemDate <= endDate && (filterUserId === 'ALL' || t.User_ID === filterUserId) && (filterProgres === 'ALL' || (t.Status_Kerja || 'Selesai') === filterProgres)) {
                         const desc = t.Deskripsi_Tugas || '';
                         const parsedPenugasan = formatTugasDeskripsi(desc);
                         if (filterJenis === 'Penugasan' && !parsedPenugasan.adminNama) return;
@@ -3916,7 +4307,8 @@
 
             if (filterJenis === 'ALL' || filterJenis === 'Piket') {
                 db.piket.filter(p => p.Status === 'Pending').forEach(p => {
-                    if ((filterUserId === 'ALL' || p.User_ID === filterUserId) && (filterProgres === 'ALL' || (p.Status_Kerja || 'Selesai') === filterProgres)) {
+                    let itemDate = new Date(p.Tanggal);
+                    if (itemDate >= startDate && itemDate <= endDate && (filterUserId === 'ALL' || p.User_ID === filterUserId) && (filterProgres === 'ALL' || (p.Status_Kerja || 'Selesai') === filterProgres)) {
                         const desc = `Piket: ${p.Jenis_Piket}`;
                         if (!searchText || desc.toLowerCase().includes(searchText)) {
                             queue.push({ type: 'Piket', id: p.Schedule_ID, userId: p.User_ID, date: p.Tanggal, desc: desc, statusKerja: p.Status_Kerja || 'Selesai', catatan: p.Catatan_Admin || '', _seq: _seq++ });
@@ -5871,6 +6263,756 @@
                     window[renderFunction]();
                 });
             }
+        }
+
+
+        // ==========================================
+        // 6. FITUR CUTI (PENGAJUAN & PERSETUJUAN CUTI)
+        // ==========================================
+        let currentUserSisaKuota = 12;
+
+        function populateCutiYearDropdowns() {
+            const currentYear = new Date().getFullYear();
+            const years = [currentYear - 1, currentYear, currentYear + 1];
+            const dropdownIds = [
+                'userKuotaFilterTahun',
+                'filterUserCutiTahun',
+                'filterAdminCutiTahun',
+                'filterAdminKuotaTahun'
+            ];
+
+            dropdownIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const prevVal = el.value;
+                el.innerHTML = (id.includes('filterUserCuti') || id.includes('filterAdminCuti'))
+                    ? '<option value="ALL">Semua Tahun</option>'
+                    : '';
+                years.forEach(y => {
+                    const opt = document.createElement('option');
+                    opt.value = y;
+                    opt.textContent = y;
+                    if (id.includes('userKuota') || id.includes('filterAdminKuota')) {
+                        if (y === currentYear) opt.selected = true;
+                    }
+                    el.appendChild(opt);
+                });
+                if (prevVal && el.querySelector(`option[value="${prevVal}"]`)) {
+                    el.value = prevVal;
+                }
+            });
+        }
+
+        function initUserCutiForm() {
+            populateCutiYearDropdowns();
+            const todayStr = new Date().toISOString().split('T')[0];
+            const inpMulai = document.getElementById('cutiTglMulai');
+            const inpSelesai = document.getElementById('cutiTglSelesai');
+            const inpKet = document.getElementById('cutiKeterangan');
+
+            if (inpMulai && !inpMulai.value) inpMulai.value = todayStr;
+            if (inpSelesai && !inpSelesai.value) inpSelesai.value = todayStr;
+            if (inpKet) {
+                updateCutiCharCount(inpKet);
+            }
+            updateCutiDaysPreview();
+        }
+
+        function updateCutiCharCount(el) {
+            const countEl = document.getElementById('cutiKeteranganCount');
+            if (!countEl) return;
+            const len = (el.value || '').length;
+            countEl.textContent = `${len} / 500 karakter`;
+            if (len < 5) {
+                countEl.className = 'text-[11px] text-amber-500 font-medium';
+            } else {
+                countEl.className = 'text-[11px] text-wahdah-400';
+            }
+        }
+
+        function updateCutiDaysPreview() {
+            const tglMulaiStr = document.getElementById('cutiTglMulai')?.value;
+            const tglSelesaiStr = document.getElementById('cutiTglSelesai')?.value;
+            const jenis = document.getElementById('cutiJenis')?.value;
+            const badge = document.getElementById('cutiJumlahHariBadge');
+            const warnBox = document.getElementById('cutiWarningQuota');
+            const warnText = document.getElementById('cutiWarningQuotaText');
+            if (!badge) return;
+
+            if (!tglMulaiStr || !tglSelesaiStr) {
+                badge.textContent = '- Hari';
+                if (warnBox) warnBox.classList.add('hidden');
+                return;
+            }
+
+            const dMulai = new Date(tglMulaiStr);
+            const dSelesai = new Date(tglSelesaiStr);
+
+            if (dSelesai < dMulai) {
+                badge.textContent = 'Tanggal Tidak Valid';
+                badge.className = 'font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-lg border border-red-200 text-xs';
+                if (warnBox) {
+                    warnBox.classList.remove('hidden');
+                    warnText.textContent = 'Tanggal selesai tidak boleh lebih awal dari tanggal mulai.';
+                }
+                return;
+            }
+
+            const diffTime = dSelesai - dMulai;
+            const days = Math.round(diffTime / (1000 * 60 * 60 * 24)) + 1;
+            badge.textContent = `${days} Hari`;
+            badge.className = 'font-bold text-wahdah-900 bg-white px-2.5 py-1 rounded-lg border border-wahdah-200 shadow-softer text-xs';
+
+            // Peringatan kuota khusus Cuti Tahunan
+            if (jenis === 'Cuti Tahunan' && days > currentUserSisaKuota) {
+                if (warnBox) {
+                    warnBox.classList.remove('hidden');
+                    warnText.textContent = `Perhatian: Durasi pengajuan (${days} hari) melebihi sisa kuota Cuti Tahunan Anda (${currentUserSisaKuota} hari). Server akan menolak pengajuan ini.`;
+                }
+            } else {
+                if (warnBox) warnBox.classList.add('hidden');
+            }
+        }
+
+        function loadUserKuotaCuti(tahun) {
+            const currentYear = new Date().getFullYear();
+            const y = parseInt(tahun || document.getElementById('userKuotaFilterTahun')?.value || currentYear, 10);
+            const labelEl = document.getElementById('userKuotaTahunLabel');
+            if (labelEl) labelEl.textContent = y;
+
+            if (typeof google === 'undefined') {
+                // Local mock fallback
+                const myApprovedCutiTahunan = (db.cuti || []).filter(c =>
+                    c.User_ID === (currentUser ? currentUser.User_ID : '') &&
+                    c.Jenis === 'Cuti Tahunan' &&
+                    c.Status === 'Approved' &&
+                    new Date(c.Tanggal_Mulai).getFullYear() === y
+                );
+                const terpakai = myApprovedCutiTahunan.reduce((acc, c) => acc + (parseInt(c.Jumlah_Hari, 10) || 0), 0);
+                const jatah = 12;
+                const sisa = Math.max(0, jatah - terpakai);
+
+                currentUserSisaKuota = sisa;
+                const jatahEl = document.getElementById('userKuotaJatah');
+                const terpakaiEl = document.getElementById('userKuotaTerpakai');
+                const sisaEl = document.getElementById('userKuotaSisa');
+                if (jatahEl) jatahEl.textContent = jatah;
+                if (terpakaiEl) terpakaiEl.textContent = terpakai;
+                if (sisaEl) sisaEl.textContent = sisa;
+                updateCutiDaysPreview();
+                return;
+            }
+
+            google.script.run
+                .withSuccessHandler(res => {
+                    const row = Array.isArray(res) ? res[0] : res;
+                    const jatah = row ? (row.Jatah || 12) : 12;
+                    const terpakai = row ? (row.Terpakai || 0) : 0;
+                    const sisa = row ? (row.Sisa !== undefined ? row.Sisa : (jatah - terpakai)) : 12;
+
+                    currentUserSisaKuota = sisa;
+                    const jatahEl = document.getElementById('userKuotaJatah');
+                    const terpakaiEl = document.getElementById('userKuotaTerpakai');
+                    const sisaEl = document.getElementById('userKuotaSisa');
+                    if (jatahEl) jatahEl.textContent = jatah;
+                    if (terpakaiEl) terpakaiEl.textContent = terpakai;
+                    if (sisaEl) sisaEl.textContent = sisa;
+                    updateCutiDaysPreview();
+                })
+                .withFailureHandler(err => {
+                    console.warn('Gagal memuat kuota cuti:', err);
+                })
+                .getKuotaCuti(sessionToken, y);
+        }
+
+        function handleAjukanCuti(event) {
+            event.preventDefault();
+
+            const jenis = document.getElementById('cutiJenis').value;
+            const tglMulai = document.getElementById('cutiTglMulai').value;
+            const tglSelesai = document.getElementById('cutiTglSelesai').value;
+            const keterangan = document.getElementById('cutiKeterangan').value.trim();
+            const btn = document.getElementById('btnSubmitAjukanCuti');
+
+            if (!jenis || !tglMulai || !tglSelesai || !keterangan) {
+                Swal.fire('Peringatan', 'Harap lengkapi semua kolom yang wajib diisi.', 'warning');
+                return;
+            }
+
+            const dMulai = new Date(tglMulai);
+            const dSelesai = new Date(tglSelesai);
+            if (dSelesai < dMulai) {
+                Swal.fire('Tanggal Tidak Valid', 'Tanggal selesai tidak boleh lebih awal dari tanggal mulai.', 'error');
+                return;
+            }
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (dMulai < today) {
+                Swal.fire('Tanggal Tidak Valid', 'Tanggal mulai cuti tidak boleh di masa lalu.', 'warning');
+                return;
+            }
+
+            if (keterangan.length < 5 || keterangan.length > 500) {
+                Swal.fire('Keterangan Tidak Valid', 'Keterangan cuti harus antara 5 hingga 500 karakter.', 'warning');
+                return;
+            }
+
+            const diffTime = dSelesai - dMulai;
+            const days = Math.round(diffTime / (1000 * 60 * 60 * 24)) + 1;
+
+            if (jenis === 'Cuti Tahunan' && days > currentUserSisaKuota) {
+                Swal.fire({
+                    title: 'Sisa Kuota Tidak Cukup',
+                    html: `Jatah cuti tahunan Anda tersisa <b>${currentUserSisaKuota} hari</b>, namun Anda mengajukan <b>${days} hari</b>.<br><br>Sistem server akan menolak pengajuan ini jika melebihi kuota.`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Tetap Ajukan',
+                    confirmButtonColor: '#177355',
+                    cancelButtonText: 'Perbaiki'
+                }).then((res) => {
+                    if (res.isConfirmed) {
+                        submitCutiPayload(btn, { jenis, tanggal_mulai: tglMulai, tanggal_selesai: tglSelesai, keterangan });
+                    }
+                });
+                return;
+            }
+
+            submitCutiPayload(btn, { jenis, tanggal_mulai: tglMulai, tanggal_selesai: tglSelesai, keterangan });
+        }
+
+        function submitCutiPayload(btn, payload) {
+            if (btn) btn.disabled = true;
+
+            if (typeof google === 'undefined') {
+                setTimeout(() => {
+                    if (btn) btn.disabled = false;
+                    const dM = new Date(payload.tanggal_mulai);
+                    const dS = new Date(payload.tanggal_selesai);
+                    const days = Math.round((dS - dM) / 86400000) + 1;
+                    if (!db.cuti) db.cuti = [];
+                    db.cuti.unshift({
+                        Cuti_ID: 'CTI-LOCAL-' + Date.now(),
+                        User_ID: currentUser ? currentUser.User_ID : 'user@email.com',
+                        Jenis: payload.jenis,
+                        Tanggal_Mulai: payload.tanggal_mulai,
+                        Tanggal_Selesai: payload.tanggal_selesai,
+                        Jumlah_Hari: days,
+                        Keterangan: payload.keterangan,
+                        Status: 'Pending',
+                        Catatan_Admin: null
+                    });
+                    document.getElementById('formAjukanCuti').reset();
+                    initUserCutiForm();
+                    loadUserKuotaCuti();
+                    renderUserCuti();
+                    Swal.fire({ icon: 'success', title: 'Berhasil', text: 'Pengajuan cuti berhasil diajukan dan berstatus Pending.', confirmButtonColor: '#177355' });
+                }, 300);
+                return;
+            }
+
+            google.script.run
+                .withSuccessHandler(res => {
+                    if (btn) btn.disabled = false;
+                    db = res || db;
+                    document.getElementById('formAjukanCuti').reset();
+                    initUserCutiForm();
+                    loadUserKuotaCuti();
+                    renderUserCuti();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil Diajukan',
+                        text: 'Pengajuan cuti berhasil dikirim ke Admin untuk persetujuan.',
+                        confirmButtonColor: '#177355'
+                    });
+                })
+                .withFailureHandler(err => {
+                    if (btn) btn.disabled = false;
+                    handleApiError(err);
+                })
+                .ajukanCuti(sessionToken, payload);
+        }
+
+        function handleBatalkanCuti(cutiId) {
+            Swal.fire({
+                title: 'Batalkan Pengajuan Cuti?',
+                text: 'Pengajuan cuti yang masih berstatus Pending akan dibatalkan dan dihapus.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'Ya, Batalkan',
+                cancelButtonText: 'Kembali'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if (typeof google === 'undefined') {
+                        db.cuti = (db.cuti || []).filter(c => c.Cuti_ID !== cutiId);
+                        loadUserKuotaCuti();
+                        renderUserCuti();
+                        Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Pengajuan cuti telah dibatalkan.', showConfirmButton: false, timer: 1500 });
+                        return;
+                    }
+
+                    google.script.run
+                        .withSuccessHandler(res => {
+                            db = res || db;
+                            loadUserKuotaCuti();
+                            renderUserCuti();
+                            Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Pengajuan cuti berhasil dibatalkan.', showConfirmButton: false, timer: 1500 });
+                        })
+                        .withFailureHandler(err => handleApiError(err))
+                        .batalkanCuti(sessionToken, cutiId);
+                }
+            });
+        }
+
+        function renderUserCuti() {
+            const tbody = document.getElementById('user-cuti-tbody');
+            if (!tbody) return;
+
+            const filterStatus = document.getElementById('filterUserCutiStatus')?.value || 'ALL';
+            const filterTahun = document.getElementById('filterUserCutiTahun')?.value || 'ALL';
+
+            let list = (db.cuti || []).filter(c => c.User_ID === (currentUser ? currentUser.User_ID : ''));
+
+            if (filterStatus !== 'ALL') {
+                list = list.filter(c => c.Status === filterStatus);
+            }
+            if (filterTahun !== 'ALL') {
+                list = list.filter(c => c.Tanggal_Mulai && c.Tanggal_Mulai.startsWith(filterTahun));
+            }
+
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-10 text-wahdah-400 text-xs">
+                            <i class="fa-regular fa-calendar-xmark text-2xl mb-2 block"></i>
+                            Belum ada riwayat pengajuan cuti yang sesuai dengan filter.
+                        </td>
+                    </tr>
+                `;
+                renderPagination('user-cuti-pagination', paginationState.userCuti, 1, 'renderUserCuti');
+                return;
+            }
+
+            const totalPages = Math.max(1, Math.ceil(list.length / paginationState.userCuti.pageSize));
+            if (paginationState.userCuti.page > totalPages) paginationState.userCuti.page = totalPages;
+            const start = (paginationState.userCuti.page - 1) * paginationState.userCuti.pageSize;
+            const pageData = list.slice(start, start + paginationState.userCuti.pageSize);
+
+            let html = '';
+            pageData.forEach(c => {
+                let statusBadge = '';
+                if (c.Status === 'Pending') {
+                    statusBadge = '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>Pending</span>';
+                } else if (c.Status === 'Approved') {
+                    statusBadge = '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-check text-[10px]"></i>Disetujui</span>';
+                } else {
+                    statusBadge = '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200"><i class="fa-solid fa-xmark text-[10px]"></i>Ditolak</span>';
+                }
+
+                let jenisBadge = '';
+                if (c.Jenis === 'Cuti Tahunan') {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-medium bg-wahdah-50 text-wahdah-800 border border-wahdah-200">Cuti Tahunan</span>';
+                } else if (c.Jenis === 'Sakit') {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">Sakit</span>';
+                } else if (c.Jenis === 'Izin') {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-medium bg-purple-50 text-purple-700 border border-purple-200">Izin</span>';
+                } else {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700 border border-gray-200">Lainnya</span>';
+                }
+
+                const tglText = (c.Tanggal_Mulai === c.Tanggal_Selesai)
+                    ? c.Tanggal_Mulai
+                    : `${c.Tanggal_Mulai} s.d ${c.Tanggal_Selesai}`;
+
+                const catatanText = c.Catatan_Admin
+                    ? `<span class="text-xs text-rose-700 bg-rose-50 px-2 py-1 rounded border border-rose-200 block">${escapeHtml(c.Catatan_Admin)}</span>`
+                    : '<span class="text-gray-400 text-xs">-</span>';
+
+                let aksiBtn = '<span class="text-gray-400 text-xs">-</span>';
+                if (c.Status === 'Pending') {
+                    aksiBtn = `<button type="button" onclick="handleBatalkanCuti('${escJsAttr(c.Cuti_ID)}')"
+                        class="text-xs text-rose-600 hover:text-white hover:bg-rose-600 border border-rose-200 rounded-lg px-2.5 py-1 transition-colors font-medium flex items-center gap-1 mx-auto">
+                        <i class="fa-solid fa-xmark"></i> Batalkan
+                    </button>`;
+                }
+
+                html += `
+                    <tr class="hover:bg-wahdah-50/40 transition-colors">
+                        <td class="px-4 py-3 whitespace-nowrap">${jenisBadge}</td>
+                        <td class="px-4 py-3 whitespace-nowrap font-medium text-wahdah-900">${tglText}</td>
+                        <td class="px-3 py-3 text-center whitespace-nowrap font-bold text-wahdah-700">${c.Jumlah_Hari} Hari</td>
+                        <td class="px-4 py-3 text-xs text-wahdah-800 break-words">${escapeHtml(c.Keterangan)}</td>
+                        <td class="px-3 py-3 text-center whitespace-nowrap">${statusBadge}</td>
+                        <td class="px-4 py-3 text-xs break-words">${catatanText}</td>
+                        <td class="px-3 py-3 text-center whitespace-nowrap">${aksiBtn}</td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+            renderPagination('user-cuti-pagination', paginationState.userCuti, totalPages, 'renderUserCuti');
+        }
+
+        // --- ADMIN FUNCTIONS ---
+        function populateAdminCutiUserDropdown() {
+            populateCutiYearDropdowns();
+            const selectEl = document.getElementById('filterAdminCutiUser');
+            if (!selectEl) return;
+            const prev = selectEl.value;
+            selectEl.innerHTML = '<option value="ALL">Semua Karyawan</option>';
+
+            const users = (db.users || []).filter(u => u.Role === 'User').sort((a, b) => a.Nama.localeCompare(b.Nama));
+            users.forEach(u => {
+                const opt = document.createElement('option');
+                opt.value = u.User_ID;
+                opt.textContent = `${u.Nama} (${u.User_ID})`;
+                selectEl.appendChild(opt);
+            });
+            if (prev && selectEl.querySelector(`option[value="${prev}"]`)) {
+                selectEl.value = prev;
+            }
+        }
+
+        function loadAdminKuotaCuti(tahun) {
+            const currentYear = new Date().getFullYear();
+            const y = parseInt(tahun || document.getElementById('filterAdminKuotaTahun')?.value || currentYear, 10);
+            const tbody = document.getElementById('admin-kuota-cuti-tbody');
+            if (!tbody) return;
+
+            if (typeof google === 'undefined') {
+                // Local mock fallback
+                const users = (db.users || []).filter(u => u.Role === 'User').sort((a, b) => a.Nama.localeCompare(b.Nama));
+                const list = users.map(u => {
+                    const approved = (db.cuti || []).filter(c =>
+                        c.User_ID === u.User_ID &&
+                        c.Jenis === 'Cuti Tahunan' &&
+                        c.Status === 'Approved' &&
+                        new Date(c.Tanggal_Mulai).getFullYear() === y
+                    );
+                    const terpakai = approved.reduce((acc, c) => acc + (parseInt(c.Jumlah_Hari, 10) || 0), 0);
+                    const jatah = 12;
+                    return {
+                        User_ID: u.User_ID,
+                        Nama: u.Nama,
+                        Jatah: jatah,
+                        Terpakai: terpakai,
+                        Sisa: Math.max(0, jatah - terpakai)
+                    };
+                });
+                renderAdminKuotaTable(list);
+                return;
+            }
+
+            google.script.run
+                .withSuccessHandler(res => {
+                    renderAdminKuotaTable(res);
+                })
+                .withFailureHandler(err => {
+                    console.warn('Gagal memuat kuota cuti admin:', err);
+                })
+                .getKuotaCuti(sessionToken, y);
+        }
+
+        function renderAdminKuotaTable(data) {
+            const tbody = document.getElementById('admin-kuota-cuti-tbody');
+            if (!tbody) return;
+            const list = Array.isArray(data) ? data : [];
+
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="text-center py-6 text-wahdah-400 text-xs">
+                            Belum ada data kuota cuti karyawan untuk tahun ini.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            let html = '';
+            list.forEach(item => {
+                const sisaClass = (item.Sisa <= 2) ? 'text-amber-600 bg-amber-50' : 'text-emerald-700 bg-emerald-50';
+                html += `
+                    <tr class="hover:bg-wahdah-50/40 transition-colors">
+                        <td class="px-4 py-3">
+                            <p class="font-bold text-wahdah-900 text-xs leading-tight">${escapeHtml(item.Nama)}</p>
+                            <p class="text-[11px] text-wahdah-500">${escapeHtml(item.User_ID)}</p>
+                        </td>
+                        <td class="px-4 py-3 text-center whitespace-nowrap font-medium text-xs text-wahdah-800">${item.Jatah} Hari</td>
+                        <td class="px-4 py-3 text-center whitespace-nowrap font-medium text-xs text-amber-700">${item.Terpakai} Hari</td>
+                        <td class="px-4 py-3 text-center whitespace-nowrap">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full font-bold text-xs ${sisaClass} border border-current">
+                                ${item.Sisa} Hari
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function renderAdminPendingCuti() {
+            const tbody = document.getElementById('admin-cuti-pending-tbody');
+            const countBadge = document.getElementById('adminPendingCutiCount');
+            if (!tbody) return;
+
+            const pendingList = (db.cuti || []).filter(c => c.Status === 'Pending');
+            if (countBadge) countBadge.textContent = pendingList.length;
+
+            if (pendingList.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-8 text-wahdah-400 text-xs">
+                            <i class="fa-solid fa-check-circle text-2xl text-emerald-500 mb-2 block"></i>
+                            Tidak ada pengajuan cuti yang menunggu persetujuan.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            let html = '';
+            pendingList.forEach(c => {
+                const userObj = (db.users || []).find(u => u.User_ID === c.User_ID);
+                const userName = userObj ? userObj.Nama : c.User_ID;
+
+                let jenisBadge = '';
+                if (c.Jenis === 'Cuti Tahunan') {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-wahdah-50 text-wahdah-800 border border-wahdah-200">Cuti Tahunan</span>';
+                } else if (c.Jenis === 'Sakit') {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Sakit</span>';
+                } else if (c.Jenis === 'Izin') {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200">Izin</span>';
+                } else {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">Lainnya</span>';
+                }
+
+                const tglText = (c.Tanggal_Mulai === c.Tanggal_Selesai)
+                    ? c.Tanggal_Mulai
+                    : `${c.Tanggal_Mulai} s.d ${c.Tanggal_Selesai}`;
+
+                html += `
+                    <tr class="hover:bg-wahdah-50/40 transition-colors">
+                        <td class="px-4 py-3">
+                            <p class="font-bold text-wahdah-900 text-xs leading-tight">${escapeHtml(userName)}</p>
+                            <p class="text-[11px] text-wahdah-500">${escapeHtml(c.User_ID)}</p>
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap">${jenisBadge}</td>
+                        <td class="px-3 py-3 whitespace-nowrap text-xs font-medium text-wahdah-800">${tglText}</td>
+                        <td class="px-3 py-3 text-center whitespace-nowrap font-bold text-wahdah-900 text-xs">${c.Jumlah_Hari} Hari</td>
+                        <td class="px-4 py-3 text-xs text-wahdah-800 break-words max-w-xs">${escapeHtml(c.Keterangan)}</td>
+                        <td class="px-4 py-3 text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="handleAdminApproveCuti('${escJsAttr(c.Cuti_ID)}')"
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-2.5 py-1 text-xs font-semibold shadow-sm transition-colors flex items-center gap-1"
+                                    title="Setujui Cuti">
+                                    <i class="fa-solid fa-check"></i> Setujui
+                                </button>
+                                <button type="button" onclick="handleAdminRejectCuti('${escJsAttr(c.Cuti_ID)}')"
+                                    class="bg-rose-500 hover:bg-rose-600 text-white rounded-lg px-2.5 py-1 text-xs font-semibold shadow-sm transition-colors flex items-center gap-1"
+                                    title="Tolak Cuti">
+                                    <i class="fa-solid fa-xmark"></i> Tolak
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        function handleAdminApproveCuti(cutiId) {
+            Swal.fire({
+                title: 'Setujui Cuti?',
+                text: 'Pengajuan cuti ini akan disetujui dan kuota tahunan karyawan (jika Cuti Tahunan) akan dipotong.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#177355',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'Ya, Setujui',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if (typeof google === 'undefined') {
+                        const row = (db.cuti || []).find(c => c.Cuti_ID === cutiId);
+                        if (row) row.Status = 'Approved';
+                        renderAdminPendingCuti();
+                        renderAdminCuti();
+                        loadAdminKuotaCuti();
+                        Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Pengajuan cuti telah disetujui.', showConfirmButton: false, timer: 1500 });
+                        return;
+                    }
+
+                    google.script.run
+                        .withSuccessHandler(res => {
+                            db = res || db;
+                            renderAdminPendingCuti();
+                            renderAdminCuti();
+                            loadAdminKuotaCuti();
+                            Swal.fire({
+                                toast: true,
+                                position: 'bottom-end',
+                                icon: 'success',
+                                title: 'Pengajuan cuti berhasil disetujui!',
+                                showConfirmButton: false,
+                                timer: 1500
+                            });
+                        })
+                        .withFailureHandler(err => handleApiError(err))
+                        .approveCuti(sessionToken, { id: cutiId });
+                }
+            });
+        }
+
+        function handleAdminRejectCuti(cutiId) {
+            Swal.fire({
+                title: 'Tolak Pengajuan Cuti',
+                text: 'Berikan alasan/catatan penolakan (wajib diisi minimal 5 karakter):',
+                input: 'textarea',
+                inputPlaceholder: 'Tuliskan alasan penolakan di sini...',
+                inputValidator: (val) => {
+                    if (!val || val.trim().length < 5) {
+                        return 'Alasan penolakan cuti wajib diisi minimal 5 karakter.';
+                    }
+                },
+                showCancelButton: true,
+                confirmButtonText: 'Tolak Pengajuan',
+                confirmButtonColor: '#ef4444',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const catatan = result.value.trim();
+
+                    if (typeof google === 'undefined') {
+                        const row = (db.cuti || []).find(c => c.Cuti_ID === cutiId);
+                        if (row) {
+                            row.Status = 'Rejected';
+                            row.Catatan_Admin = catatan;
+                        }
+                        renderAdminPendingCuti();
+                        renderAdminCuti();
+                        loadAdminKuotaCuti();
+                        Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Pengajuan cuti telah ditolak.', showConfirmButton: false, timer: 1500 });
+                        return;
+                    }
+
+                    google.script.run
+                        .withSuccessHandler(res => {
+                            db = res || db;
+                            renderAdminPendingCuti();
+                            renderAdminCuti();
+                            loadAdminKuotaCuti();
+                            Swal.fire({
+                                toast: true,
+                                position: 'bottom-end',
+                                icon: 'success',
+                                title: 'Pengajuan cuti telah ditolak.',
+                                showConfirmButton: false,
+                                timer: 1500
+                            });
+                        })
+                        .withFailureHandler(err => handleApiError(err))
+                        .rejectCuti(sessionToken, { id: cutiId, catatan: catatan });
+                }
+            });
+        }
+
+        function renderAdminCuti() {
+            const tbody = document.getElementById('admin-cuti-history-tbody');
+            if (!tbody) return;
+
+            const filterUser = document.getElementById('filterAdminCutiUser')?.value || 'ALL';
+            const filterJenis = document.getElementById('filterAdminCutiJenis')?.value || 'ALL';
+            const filterStatus = document.getElementById('filterAdminCutiStatus')?.value || 'ALL';
+            const filterTahun = document.getElementById('filterAdminCutiTahun')?.value || 'ALL';
+
+            let list = [...(db.cuti || [])];
+
+            if (filterUser !== 'ALL') {
+                list = list.filter(c => c.User_ID === filterUser);
+            }
+            if (filterJenis !== 'ALL') {
+                list = list.filter(c => c.Jenis === filterJenis);
+            }
+            if (filterStatus !== 'ALL') {
+                list = list.filter(c => c.Status === filterStatus);
+            }
+            if (filterTahun !== 'ALL') {
+                list = list.filter(c => c.Tanggal_Mulai && c.Tanggal_Mulai.startsWith(filterTahun));
+            }
+
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-10 text-wahdah-400 text-xs">
+                            <i class="fa-regular fa-folder-open text-2xl mb-2 block"></i>
+                            Tidak ada data cuti yang sesuai dengan kriteria filter.
+                        </td>
+                    </tr>
+                `;
+                renderPagination('admin-cuti-pagination', paginationState.adminCuti, 1, 'renderAdminCuti');
+                return;
+            }
+
+            const totalPages = Math.max(1, Math.ceil(list.length / paginationState.adminCuti.pageSize));
+            if (paginationState.adminCuti.page > totalPages) paginationState.adminCuti.page = totalPages;
+            const start = (paginationState.adminCuti.page - 1) * paginationState.adminCuti.pageSize;
+            const pageData = list.slice(start, start + paginationState.adminCuti.pageSize);
+
+            let html = '';
+            pageData.forEach(c => {
+                const userObj = (db.users || []).find(u => u.User_ID === c.User_ID);
+                const userName = userObj ? userObj.Nama : c.User_ID;
+
+                let statusBadge = '';
+                if (c.Status === 'Pending') {
+                    statusBadge = '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>Pending</span>';
+                } else if (c.Status === 'Approved') {
+                    statusBadge = '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-check text-[10px]"></i>Disetujui</span>';
+                } else {
+                    statusBadge = '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200"><i class="fa-solid fa-xmark text-[10px]"></i>Ditolak</span>';
+                }
+
+                let jenisBadge = '';
+                if (c.Jenis === 'Cuti Tahunan') {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-wahdah-50 text-wahdah-800 border border-wahdah-200">Cuti Tahunan</span>';
+                } else if (c.Jenis === 'Sakit') {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Sakit</span>';
+                } else if (c.Jenis === 'Izin') {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200">Izin</span>';
+                } else {
+                    jenisBadge = '<span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">Lainnya</span>';
+                }
+
+                const tglText = (c.Tanggal_Mulai === c.Tanggal_Selesai)
+                    ? c.Tanggal_Mulai
+                    : `${c.Tanggal_Mulai} s.d ${c.Tanggal_Selesai}`;
+
+                const catatanText = c.Catatan_Admin
+                    ? `<span class="text-xs text-rose-700 bg-rose-50 px-2 py-1 rounded border border-rose-200 block">${escapeHtml(c.Catatan_Admin)}</span>`
+                    : '<span class="text-gray-400 text-xs">-</span>';
+
+                html += `
+                    <tr class="hover:bg-wahdah-50/40 transition-colors">
+                        <td class="px-4 py-3">
+                            <p class="font-bold text-wahdah-900 text-xs leading-tight">${escapeHtml(userName)}</p>
+                            <p class="text-[11px] text-wahdah-500">${escapeHtml(c.User_ID)}</p>
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap">${jenisBadge}</td>
+                        <td class="px-3 py-3 whitespace-nowrap text-xs font-medium text-wahdah-800">${tglText}</td>
+                        <td class="px-3 py-3 text-center whitespace-nowrap font-bold text-wahdah-900 text-xs">${c.Jumlah_Hari} Hari</td>
+                        <td class="px-4 py-3 text-xs text-wahdah-800 break-words max-w-xs">${escapeHtml(c.Keterangan)}</td>
+                        <td class="px-3 py-3 text-center whitespace-nowrap">${statusBadge}</td>
+                        <td class="px-4 py-3 text-xs break-words">${catatanText}</td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+            renderPagination('admin-cuti-pagination', paginationState.adminCuti, totalPages, 'renderAdminCuti');
         }
 
     </script>

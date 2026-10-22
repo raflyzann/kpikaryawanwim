@@ -69,7 +69,12 @@
         getActivityLog:        { rpc: 'kpi_get_activity_log',    params: ['p_token', 'p_limit'] },
         adminAddUser:          { rpc: 'kpi_admin_add_user',      params: ['p_token', 'p_data'] },
         adminUpdateUser:       { rpc: 'kpi_admin_update_user',   params: ['p_token', 'p_data'] },
-        adminDeleteUser:       { rpc: 'kpi_admin_delete_user',   params: ['p_token', 'p_id'] }
+        adminDeleteUser:       { rpc: 'kpi_admin_delete_user',   params: ['p_token', 'p_id'] },
+        ajukanCuti:            { rpc: 'kpi_ajukan_cuti',         params: ['p_token', 'p_data'] },
+        batalkanCuti:          { rpc: 'kpi_batalkan_cuti',       params: ['p_token', 'p_id'] },
+        approveCuti:           { rpc: 'kpi_approve_cuti',        params: ['p_token', 'p_data'] },
+        rejectCuti:            { rpc: 'kpi_reject_cuti',         params: ['p_token', 'p_data'] },
+        getKuotaCuti:          { rpc: 'kpi_get_kuota_cuti',      params: ['p_token', 'p_tahun'] }
     };
 
     /** Panggil RPC PostgREST dan normalisasi balasan error-nya. */
