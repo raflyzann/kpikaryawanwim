@@ -159,7 +159,9 @@
                 class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 transition-colors admin-only operator-only hidden"
                 onclick="switchView('viewAdminDashboard', this)">
                 <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
-                <span>Antrean Persetujuan</span>
+                <span>Persetujuan Laporan</span>
+                <span id="navAdminDashboardBadge"
+                    class="ml-auto hidden bg-red-500 text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center">0</span>
             </button>
 
             <button type="button" id="navAdminCuti"
@@ -167,6 +169,8 @@
                 onclick="switchView('viewAdminCuti', this)">
                 <i class="fa-solid fa-calendar-days w-5 text-center"></i>
                 <span>Persetujuan Cuti</span>
+                <span id="navAdminCutiBadge"
+                    class="ml-auto hidden bg-red-500 text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center">0</span>
             </button>
 
             <button type="button" id="navAdminHistory"
@@ -709,14 +713,18 @@
             <section id="viewUserCuti" class="view-section hidden view-fade max-w-5xl mx-auto space-y-6">
                 <!-- Card 1: Sisa Kuota Cuti Tahunan -->
                 <div class="bg-white rounded-2xl shadow-soft border border-wahdah-100 p-5 md:p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-wahdah-100 gap-2">
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-wahdah-100 gap-2">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-xl bg-wahdah-50 text-wahdah-600 flex items-center justify-center text-base border border-wahdah-100">
+                            <div
+                                class="w-9 h-9 rounded-xl bg-wahdah-50 text-wahdah-600 flex items-center justify-center text-base border border-wahdah-100">
                                 <i class="fa-solid fa-calendar-check"></i>
                             </div>
                             <div>
-                                <h3 class="text-sm font-bold text-wahdah-900 leading-tight">Sisa Kuota Cuti Tahunan <span id="userKuotaTahunLabel">2026</span></h3>
-                                <p class="text-[11px] text-wahdah-500">Jatah otomatis default 12 hari/tahun. Hanya jenis "Cuti Tahunan" yang disetujui yang memotong kuota.</p>
+                                <h3 class="text-sm font-bold text-wahdah-900 leading-tight">Sisa Kuota Cuti Tahunan
+                                    <span id="userKuotaTahunLabel">2026</span></h3>
+                                <p class="text-[11px] text-wahdah-500">Jatah otomatis default 12 hari/tahun. Hanya jenis
+                                    "Cuti Tahunan" yang disetujui yang memotong kuota.</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-2">
@@ -729,32 +737,41 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div class="bg-wahdah-50/60 rounded-xl p-4 border border-wahdah-100/80 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-lg bg-wahdah-600/10 text-wahdah-700 flex items-center justify-center text-lg">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-wahdah-600/10 text-wahdah-700 flex items-center justify-center text-lg">
                                 <i class="fa-solid fa-calendar-days"></i>
                             </div>
                             <div>
-                                <p class="text-[11px] font-semibold text-wahdah-600 uppercase tracking-wide">Jatah Tahunan</p>
-                                <p class="text-xl font-bold text-wahdah-950"><span id="userKuotaJatah">12</span> <span class="text-xs font-normal text-wahdah-500">Hari</span></p>
+                                <p class="text-[11px] font-semibold text-wahdah-600 uppercase tracking-wide">Jatah
+                                    Tahunan</p>
+                                <p class="text-xl font-bold text-wahdah-950"><span id="userKuotaJatah">12</span> <span
+                                        class="text-xs font-normal text-wahdah-500">Hari</span></p>
                             </div>
                         </div>
 
                         <div class="bg-amber-50/60 rounded-xl p-4 border border-amber-100 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-700 flex items-center justify-center text-lg">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-700 flex items-center justify-center text-lg">
                                 <i class="fa-solid fa-clock-rotate-left"></i>
                             </div>
                             <div>
-                                <p class="text-[11px] font-semibold text-amber-700 uppercase tracking-wide">Cuti Terpakai</p>
-                                <p class="text-xl font-bold text-amber-950"><span id="userKuotaTerpakai">0</span> <span class="text-xs font-normal text-amber-600">Hari</span></p>
+                                <p class="text-[11px] font-semibold text-amber-700 uppercase tracking-wide">Cuti
+                                    Terpakai</p>
+                                <p class="text-xl font-bold text-amber-950"><span id="userKuotaTerpakai">0</span> <span
+                                        class="text-xs font-normal text-amber-600">Hari</span></p>
                             </div>
                         </div>
 
                         <div class="bg-emerald-50/60 rounded-xl p-4 border border-emerald-100 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-700 flex items-center justify-center text-lg">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-700 flex items-center justify-center text-lg">
                                 <i class="fa-solid fa-shield-halved"></i>
                             </div>
                             <div>
-                                <p class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide">Sisa Kuota</p>
-                                <p class="text-xl font-bold text-emerald-950"><span id="userKuotaSisa">12</span> <span class="text-xs font-normal text-emerald-600">Hari</span></p>
+                                <p class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide">Sisa Kuota
+                                </p>
+                                <p class="text-xl font-bold text-emerald-950"><span id="userKuotaSisa">12</span> <span
+                                        class="text-xs font-normal text-emerald-600">Hari</span></p>
                             </div>
                         </div>
                     </div>
@@ -770,7 +787,8 @@
                     <form id="formAjukanCuti" class="p-5 md:p-6 space-y-4" onsubmit="handleAjukanCuti(event)">
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Jenis Cuti <span class="text-red-500">*</span></label>
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Jenis Cuti <span
+                                        class="text-red-500">*</span></label>
                                 <select id="cutiJenis" required onchange="updateCutiDaysPreview()"
                                     class="w-full rounded-xl border border-wahdah-200 px-3.5 py-2.5 text-xs focus:ring-2 focus:ring-wahdah-400 focus:border-wahdah-400 outline-none bg-white">
                                     <option value="Cuti Tahunan">Cuti Tahunan (Potong Kuota)</option>
@@ -781,36 +799,44 @@
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Tanggal Mulai <span class="text-red-500">*</span></label>
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Tanggal Mulai <span
+                                        class="text-red-500">*</span></label>
                                 <input type="date" id="cutiTglMulai" required onchange="updateCutiDaysPreview()"
                                     class="w-full rounded-xl border border-wahdah-200 px-3.5 py-2.5 text-xs focus:ring-2 focus:ring-wahdah-400 focus:border-wahdah-400 outline-none bg-white">
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Tanggal Selesai <span class="text-red-500">*</span></label>
+                                <label class="block text-xs font-semibold text-wahdah-700 mb-1.5">Tanggal Selesai <span
+                                        class="text-red-500">*</span></label>
                                 <input type="date" id="cutiTglSelesai" required onchange="updateCutiDaysPreview()"
                                     class="w-full rounded-xl border border-wahdah-200 px-3.5 py-2.5 text-xs focus:ring-2 focus:ring-wahdah-400 focus:border-wahdah-400 outline-none bg-white">
                             </div>
                         </div>
 
                         <!-- Live info box terhitung hari -->
-                        <div id="cutiDaysPreviewBox" class="p-3 rounded-xl bg-wahdah-50/70 border border-wahdah-100 flex items-center justify-between text-xs">
+                        <div id="cutiDaysPreviewBox"
+                            class="p-3 rounded-xl bg-wahdah-50/70 border border-wahdah-100 flex items-center justify-between text-xs">
                             <span class="text-wahdah-700 font-medium flex items-center gap-1.5">
                                 <i class="fa-regular fa-clock text-wahdah-500"></i> Durasi Cuti Dihitung:
                             </span>
-                            <span id="cutiJumlahHariBadge" class="font-bold text-wahdah-900 bg-white px-2.5 py-1 rounded-lg border border-wahdah-200 shadow-softer">
+                            <span id="cutiJumlahHariBadge"
+                                class="font-bold text-wahdah-900 bg-white px-2.5 py-1 rounded-lg border border-wahdah-200 shadow-softer">
                                 1 Hari
                             </span>
                         </div>
-                        <div id="cutiWarningQuota" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
+                        <div id="cutiWarningQuota"
+                            class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
                             <i class="fa-solid fa-triangle-exclamation text-amber-500 shrink-0"></i>
-                            <span id="cutiWarningQuotaText">Perhatian: Durasi pengajuan ini melebihi sisa kuota Cuti Tahunan Anda.</span>
+                            <span id="cutiWarningQuotaText">Perhatian: Durasi pengajuan ini melebihi sisa kuota Cuti
+                                Tahunan Anda.</span>
                         </div>
 
                         <div>
                             <div class="flex items-center justify-between mb-1.5">
-                                <label class="block text-xs font-semibold text-wahdah-700">Keterangan / Alasan Cuti <span class="text-red-500">*</span></label>
-                                <span id="cutiKeteranganCount" class="text-[11px] text-wahdah-400">0 / 500 karakter</span>
+                                <label class="block text-xs font-semibold text-wahdah-700">Keterangan / Alasan Cuti
+                                    <span class="text-red-500">*</span></label>
+                                <span id="cutiKeteranganCount" class="text-[11px] text-wahdah-400">0 / 500
+                                    karakter</span>
                             </div>
                             <textarea id="cutiKeterangan" required minlength="5" maxlength="500" rows="3"
                                 placeholder="Contoh: Mengajukan cuti tahunan untuk keperluan keluarga di luar kota..."
@@ -830,14 +856,16 @@
 
                 <!-- Card 3: Riwayat Pengajuan Cuti Saya -->
                 <div class="bg-white rounded-2xl shadow-soft border border-wahdah-100 overflow-hidden">
-                    <div class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div
+                        class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <h3 class="text-sm font-bold text-wahdah-900 flex items-center gap-2">
                             <i class="fa-solid fa-clock-rotate-left text-wahdah-600"></i> Riwayat Pengajuan Cuti Saya
                         </h3>
                         <div class="flex flex-wrap items-center gap-2.5">
                             <div class="flex items-center gap-1.5">
                                 <span class="text-xs text-wahdah-600 font-medium">Status:</span>
-                                <select id="filterUserCutiStatus" onchange="paginationState.userCuti.page = 1; renderUserCuti()"
+                                <select id="filterUserCutiStatus"
+                                    onchange="paginationState.userCuti.page = 1; renderUserCuti()"
                                     class="rounded-lg border border-wahdah-200 px-2.5 py-1 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
                                     <option value="ALL">Semua Status</option>
                                     <option value="Pending">Pending (Menunggu)</option>
@@ -847,7 +875,8 @@
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <span class="text-xs text-wahdah-600 font-medium">Tahun:</span>
-                                <select id="filterUserCutiTahun" onchange="paginationState.userCuti.page = 1; renderUserCuti()"
+                                <select id="filterUserCutiTahun"
+                                    onchange="paginationState.userCuti.page = 1; renderUserCuti()"
                                     class="rounded-lg border border-wahdah-200 px-2.5 py-1 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
                                 </select>
                             </div>
@@ -872,7 +901,8 @@
                             </tbody>
                         </table>
                     </div>
-                    <div id="user-cuti-pagination" class="flex items-center justify-between px-5 py-3 border-t border-wahdah-100 bg-white"></div>
+                    <div id="user-cuti-pagination"
+                        class="flex items-center justify-between px-5 py-3 border-t border-wahdah-100 bg-white"></div>
                 </div>
             </section>
 
@@ -880,8 +910,7 @@
             <!-- ================= VIEW: ADMIN (ANTREAN PERSETUJUAN) ================= -->
             <section id="viewAdminDashboard" class="view-section hidden view-fade max-w-6xl mx-auto space-y-6">
                 <div class="bg-white rounded-2xl shadow-soft border border-wahdah-100 overflow-hidden">
-                    <div
-                        class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex flex-col gap-3">
+                    <div class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex flex-col gap-3">
                         <div class="flex items-center justify-between sm:justify-start gap-2">
                             <h3 class="text-sm font-bold text-wahdah-900 flex items-center gap-2">
                                 <i class="fa-solid fa-clipboard-list text-wahdah-600"></i> Menunggu Persetujuan
@@ -1010,7 +1039,8 @@
                             <h3 class="text-sm font-bold text-wahdah-900 flex items-center gap-2">
                                 <i class="fa-solid fa-hourglass-half text-amber-500"></i> Menunggu Persetujuan Cuti
                             </h3>
-                            <span id="adminPendingCutiCount" class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+                            <span id="adminPendingCutiCount"
+                                class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
                         </div>
                     </div>
 
@@ -1020,7 +1050,8 @@
                                 <tr class="text-wahdah-700 text-xs uppercase tracking-wide">
                                     <th class="text-left font-semibold px-4 py-3.5 whitespace-nowrap">Karyawan</th>
                                     <th class="text-left font-semibold px-3 py-3.5 whitespace-nowrap">Jenis</th>
-                                    <th class="text-left font-semibold px-3 py-3.5 whitespace-nowrap">Tanggal (Mulai - Selesai)</th>
+                                    <th class="text-left font-semibold px-3 py-3.5 whitespace-nowrap">Tanggal (Mulai -
+                                        Selesai)</th>
                                     <th class="text-center font-semibold px-3 py-3.5 whitespace-nowrap">Hari</th>
                                     <th class="text-left font-semibold px-4 py-3.5 min-w-[220px]">Keterangan</th>
                                     <th class="text-center font-semibold px-4 py-3.5 whitespace-nowrap w-36">Aksi</th>
@@ -1043,7 +1074,8 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                             <div>
                                 <label class="block text-xs font-semibold text-wahdah-700 mb-1">Karyawan</label>
-                                <select id="filterAdminCutiUser" onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
+                                <select id="filterAdminCutiUser"
+                                    onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
                                     class="w-full rounded-lg border border-wahdah-200 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
                                     <option value="ALL">Semua Karyawan</option>
                                 </select>
@@ -1051,7 +1083,8 @@
 
                             <div>
                                 <label class="block text-xs font-semibold text-wahdah-700 mb-1">Jenis Cuti</label>
-                                <select id="filterAdminCutiJenis" onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
+                                <select id="filterAdminCutiJenis"
+                                    onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
                                     class="w-full rounded-lg border border-wahdah-200 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
                                     <option value="ALL">Semua Jenis</option>
                                     <option value="Cuti Tahunan">Cuti Tahunan</option>
@@ -1063,7 +1096,8 @@
 
                             <div>
                                 <label class="block text-xs font-semibold text-wahdah-700 mb-1">Status</label>
-                                <select id="filterAdminCutiStatus" onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
+                                <select id="filterAdminCutiStatus"
+                                    onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
                                     class="w-full rounded-lg border border-wahdah-200 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
                                     <option value="ALL">Semua Status</option>
                                     <option value="Pending">Pending</option>
@@ -1074,7 +1108,8 @@
 
                             <div>
                                 <label class="block text-xs font-semibold text-wahdah-700 mb-1">Tahun</label>
-                                <select id="filterAdminCutiTahun" onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
+                                <select id="filterAdminCutiTahun"
+                                    onchange="paginationState.adminCuti.page = 1; renderAdminCuti()"
                                     class="w-full rounded-lg border border-wahdah-200 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-wahdah-400 outline-none bg-white">
                                 </select>
                             </div>
@@ -1087,7 +1122,8 @@
                                 <tr class="text-wahdah-700 text-xs uppercase tracking-wide">
                                     <th class="text-left font-semibold px-4 py-3.5 whitespace-nowrap">Karyawan</th>
                                     <th class="text-left font-semibold px-3 py-3.5 whitespace-nowrap">Jenis</th>
-                                    <th class="text-left font-semibold px-3 py-3.5 whitespace-nowrap">Tanggal (Mulai - Selesai)</th>
+                                    <th class="text-left font-semibold px-3 py-3.5 whitespace-nowrap">Tanggal (Mulai -
+                                        Selesai)</th>
                                     <th class="text-center font-semibold px-3 py-3.5 whitespace-nowrap">Hari</th>
                                     <th class="text-left font-semibold px-4 py-3.5 min-w-[200px]">Keterangan</th>
                                     <th class="text-center font-semibold px-3 py-3.5 whitespace-nowrap">Status</th>
@@ -1099,17 +1135,20 @@
                             </tbody>
                         </table>
                     </div>
-                    <div id="admin-cuti-pagination" class="flex items-center justify-between px-5 py-3 border-t border-wahdah-100 bg-white"></div>
+                    <div id="admin-cuti-pagination"
+                        class="flex items-center justify-between px-5 py-3 border-t border-wahdah-100 bg-white"></div>
                 </div>
 
                 <!-- Card 3: Kuota Cuti Tahunan Karyawan -->
                 <div class="bg-white rounded-2xl shadow-soft border border-wahdah-100 overflow-hidden">
-                    <div class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div
+                        class="px-5 py-4 border-b border-wahdah-100 bg-wahdah-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h3 class="text-sm font-bold text-wahdah-900 flex items-center gap-2">
                                 <i class="fa-solid fa-users-viewfinder text-wahdah-600"></i> Kuota Cuti Tahunan Karyawan
                             </h3>
-                            <p class="text-[11px] text-wahdah-500">Jatah & pemakaian kuota per-karyawan (Role: User) pada tahun berjalan.</p>
+                            <p class="text-[11px] text-wahdah-500">Jatah & pemakaian kuota per-karyawan (Role: User)
+                                pada tahun berjalan.</p>
                         </div>
                         <div class="flex items-center gap-2">
                             <label class="text-xs font-semibold text-wahdah-700">Tahun:</label>
@@ -2282,6 +2321,7 @@
                 .withSuccessHandler(allData => {
                     db = allData;
                     overlay.classList.add('hidden');
+                    updateApprovalBadges();
                     setupDashboard();
                 })
                 .withFailureHandler(err => {
@@ -2824,6 +2864,7 @@
                     db = dummy;
                     sessionToken = 'DUMMY-TOKEN';
                     currentUser = { User_ID: user.User_ID, Nama: user.Nama, Role: user.Role };
+                    updateApprovalBadges();
                     setupDashboard();
                 } else {
                     setLoginButtonProcessing(false);
@@ -2845,6 +2886,7 @@
                                 // dibuka kembali user tidak perlu login ulang
                                 // (dipulihkan & divalidasi lagi di loadData()).
                                 saveStoredSession(sessionToken, currentUser);
+                                updateApprovalBadges();
                                 setLoginButtonProcessing(false);
                                 setupDashboard();
                             })
@@ -2977,6 +3019,7 @@
             currentUser = null;
             sessionToken = null;
             db = { users: [], jobdesk: [], piket: [], kehadiran: [], seragam: [], cuti: [] };
+            updateApprovalBadges();
             document.getElementById('sidebarUserName').textContent = 'Belum Login';
             document.getElementById('sidebarUserRole').textContent = '-';
             document.getElementById('btnLogout').classList.add('hidden');
@@ -3007,6 +3050,32 @@
 
             document.getElementById('sidebar').classList.add('-translate-x-full');
             document.getElementById('sidebarOverlay').classList.add('hidden');
+        }
+
+        function updateApprovalBadges() {
+            const jumlahLaporan = ((db && db.jobdesk) || []).filter(t => t.Status === 'Pending').length
+                + ((db && db.piket) || []).filter(p => p.Status === 'Pending').length;
+            const jumlahCuti = ((db && db.cuti) || []).filter(c => c.Status === 'Pending').length;
+
+            const badgeLaporan = document.getElementById('navAdminDashboardBadge');
+            if (badgeLaporan) {
+                if (jumlahLaporan > 0) {
+                    badgeLaporan.textContent = jumlahLaporan > 99 ? '99+' : jumlahLaporan;
+                    badgeLaporan.classList.remove('hidden');
+                } else {
+                    badgeLaporan.classList.add('hidden');
+                }
+            }
+
+            const badgeCuti = document.getElementById('navAdminCutiBadge');
+            if (badgeCuti) {
+                if (jumlahCuti > 0) {
+                    badgeCuti.textContent = jumlahCuti > 99 ? '99+' : jumlahCuti;
+                    badgeCuti.classList.remove('hidden');
+                } else {
+                    badgeCuti.classList.add('hidden');
+                }
+            }
         }
 
         let currentViewId = null;
@@ -3179,6 +3248,7 @@
                 // cukup render ulang tampilan dari data yang sudah ada di memori.
                 setTimeout(() => {
                     rerenderCurrentView();
+                    updateApprovalBadges();
                     onDone();
                     Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Data diperbarui!', showConfirmButton: false, timer: 1200 });
                 }, 400);
@@ -3191,6 +3261,7 @@
                     populateAdminFilter();
                 }
                 rerenderCurrentView();
+                updateApprovalBadges();
                 onDone();
                 Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Data diperbarui!', showConfirmButton: false, timer: 1200 });
             }).withFailureHandler(err => {
@@ -4335,6 +4406,7 @@
                 tbody.innerHTML = `<tr><td colspan="7" class="text-center py-10 text-wahdah-400">Tidak ada antrean persetujuan saat ini.</td></tr>`;
                 renderPagination('admin-queue-pagination', paginationState.adminQueue, 1, 'renderAdminQueue');
                 updateAdminBulkActionUI();
+                updateApprovalBadges();
                 return;
             }
 
@@ -4407,6 +4479,7 @@
 
             renderPagination('admin-queue-pagination', paginationState.adminQueue, totalPages, 'renderAdminQueue');
             updateAdminBulkActionUI();
+            updateApprovalBadges();
         }
 
         /**
@@ -6770,6 +6843,7 @@
                         </td>
                     </tr>
                 `;
+                updateApprovalBadges();
                 return;
             }
 
@@ -6822,6 +6896,7 @@
             });
 
             tbody.innerHTML = html;
+            updateApprovalBadges();
         }
 
         function handleAdminApproveCuti(cutiId) {
