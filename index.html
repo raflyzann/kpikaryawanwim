@@ -97,22 +97,6 @@
             height: 100%;
             object-fit: contain;
         }
-        /* ================= HOSTING BANNER OVERRIDE ================= */
-        /* Mencegah banner hosting (Diskon.com) melayang / fixed menutupi sidebar & profil */
-        body > div:not(#sidebarOverlay):not(#mainArea),
-        body > center,
-        body > footer:not(#appFooterWrapper),
-        [class*="diskon"],
-        [id*="diskon"],
-        div:has(> a[href*="diskon.com"]),
-        div:has(a[href*="diskon.com"]) {
-            position: static !important;
-            bottom: auto !important;
-            left: auto !important;
-            right: auto !important;
-            top: auto !important;
-            z-index: 1 !important;
-        }
     </style>
 </head>
 
@@ -167,9 +151,6 @@
             <p
                 class="px-3 text-[11px] uppercase tracking-wider text-wahdah-300 font-semibold mt-6 mb-2 admin-only operator-only hidden">
                 Menu Admin</p>
-            <p
-                class="px-3 text-[11px] uppercase tracking-wider text-wahdah-300 font-semibold mt-6 mb-2 admin-only hidden">
-                Menu Admin (Khusus Admin)</p>
 
             <button type="button" id="navAdminDashboard"
                 class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 transition-colors admin-only operator-only hidden"
@@ -239,14 +220,14 @@
             </button>
 
             <button type="button" id="navAdminKelolaKaryawan"
-                class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 transition-colors admin-only hidden"
+                class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 transition-colors admin-only admin-exclusive hidden"
                 onclick="switchView('viewAdminKelolaKaryawan', this)">
                 <i class="fa-solid fa-users-gear w-5 text-center"></i>
                 <span>Kelola Karyawan</span>
             </button>
 
             <button type="button" id="navAdminResetPin"
-                class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 transition-colors admin-only hidden"
+                class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 transition-colors admin-only admin-exclusive hidden"
                 onclick="switchView('viewAdminResetPin', this)">
                 <i class="fa-solid fa-key w-5 text-center"></i>
                 <span>Reset PIN Karyawan</span>
@@ -2070,16 +2051,6 @@
                 </div>
             </section>
 
-            <!-- ================= FOOTER / HOSTING BADGE ================= -->
-            <footer id="appFooterWrapper"
-                class="mt-8 pt-4 pb-4 border-t border-wahdah-200/80 text-center text-xs text-wahdah-600 bg-white/70 backdrop-blur-sm rounded-2xl shadow-softer max-w-6xl mx-auto">
-                <div id="hostingBannerSlot" class="flex items-center justify-center gap-1.5 text-xs text-gray-600 font-medium py-1">
-                    <span>Hosting gratis dari</span>
-                    <a href="https://diskon.com" target="_blank" rel="noopener noreferrer"
-                        class="font-bold text-blue-600 hover:text-blue-800 hover:underline">Diskon.com</a>
-                </div>
-            </footer>
-
         </main>
     </div>
 
@@ -2298,68 +2269,7 @@
             };
         }
 
-        /**
-         * Mengatur letak banner hosting Diskon.com:
-         * Memindahkan banner yang diinjeksi server hosting ke dalam container footer di area scroll <main>,
-         * serta menetralkan styling 'fixed/absolute' agar HANYA muncul saat user men-scroll hingga ke paling bawah
-         * dan tidak pernah menutupi sidebar / profil karyawan di pojok kiri bawah.
-         */
-        function setupHostingBannerRelocation() {
-            function relocate() {
-                const slot = document.getElementById('hostingBannerSlot');
-                if (!slot) return;
-
-                // Cari elemen yang mengandung tautan atau teks diskon.com di luar #mainArea
-                const candidates = Array.from(document.querySelectorAll('body > *:not(#mainArea):not(#sidebar):not(#sidebarOverlay):not(script):not(style)'));
-                for (const el of candidates) {
-                    const text = (el.textContent || '').toLowerCase();
-                    const hasDiskon = text.includes('diskon.com') || text.includes('hosting gratis') || el.querySelector('a[href*="diskon.com"]');
-                    if (hasDiskon) {
-                        el.style.setProperty('position', 'static', 'important');
-                        el.style.setProperty('bottom', 'auto', 'important');
-                        el.style.setProperty('left', 'auto', 'important');
-                        el.style.setProperty('right', 'auto', 'important');
-                        el.style.setProperty('top', 'auto', 'important');
-                        el.style.setProperty('width', '100%', 'important');
-                        el.style.setProperty('max-width', '100%', 'important');
-                        el.style.setProperty('margin', '0', 'important');
-                        el.style.setProperty('padding', '0', 'important');
-                        el.style.setProperty('background', 'transparent', 'important');
-                        el.style.setProperty('border', 'none', 'important');
-                        el.style.setProperty('box-shadow', 'none', 'important');
-                        el.style.setProperty('z-index', '1', 'important');
-
-                        slot.innerHTML = '';
-                        slot.appendChild(el);
-                        return true;
-                    }
-                }
-
-                const link = document.querySelector('body > a[href*="diskon.com"]');
-                if (link) {
-                    link.style.setProperty('position', 'static', 'important');
-                    slot.innerHTML = '';
-                    slot.appendChild(link);
-                    return true;
-                }
-                return false;
-            }
-
-            relocate();
-
-            try {
-                const observer = new MutationObserver(() => relocate());
-                observer.observe(document.body, { childList: true, subtree: false });
-                setTimeout(() => observer.disconnect(), 10000);
-            } catch (e) {
-                console.warn('Banner observer error:', e);
-            }
-        }
-
-        // Jalankan relokasi banner segera dan saat dokumen siap
-        setupHostingBannerRelocation();
         window.addEventListener('DOMContentLoaded', () => {
-            setupHostingBannerRelocation();
             loadData();
         });
 
@@ -3031,10 +2941,9 @@
                 setupSearchListeners();
                 document.getElementById('navAdminDashboard').click();
             } else if (currentUser.Role === 'Operator') {
-                // Operator bisa mengakses SEMUA menu admin kecuali
-                // "Kelola Karyawan" & "Reset PIN Karyawan" (dua menu itu hanya
-                // ber-class admin-only tanpa operator-only, jadi tetap tersembunyi).
-                document.querySelectorAll('.admin-only, .operator-only').forEach(el => el.classList.remove('hidden'));
+                // Operator bisa mengakses SEMUA menu admin KECUALI menu yang
+                // ditandai .admin-exclusive (Kelola Karyawan & Reset PIN Karyawan).
+                document.querySelectorAll('.admin-only:not(.admin-exclusive), .operator-only').forEach(el => el.classList.remove('hidden'));
                 populateAdminFilter();
                 setupSearchListeners();
                 document.getElementById('navAdminDashboard').click();
@@ -3166,6 +3075,15 @@
         let lastActiveNavBtn = null;
 
         function switchView(viewId, btnElement) {
+            // Guard: Operator tidak boleh membuka menu khusus Admin
+            // (Kelola Karyawan & Reset PIN Karyawan), termasuk lewat pemanggilan
+            // langsung dari console / tombol yang tertinggal.
+            if (currentUser && currentUser.Role === 'Operator'
+                && (viewId === 'viewAdminKelolaKaryawan' || viewId === 'viewAdminResetPin')) {
+                viewId = 'viewAdminDashboard';
+                btnElement = document.getElementById('navAdminDashboard');
+            }
+
             currentViewId = viewId;
             if (btnElement) lastActiveNavBtn = btnElement;
 
