@@ -318,7 +318,7 @@ declare
   v_desc        text;
   v_today       date := current_date;
 begin
-  v_sess     := public._kpi_require_session(p_token, array['Admin']);
+  v_sess     := public._kpi_require_session(p_token, array['Admin', 'Operator']);
   v_admin_id := v_sess ->> 'user_id';
   v_admin_nama := replace(left(coalesce(v_sess ->> 'nama', v_admin_id), 100), ']]', ')) ');
 
@@ -423,7 +423,6 @@ set search_path = public, pg_temp
 as $$
 declare
   v_sess    jsonb;
-  v_role    text;
   v_id      text := btrim(coalesce(p_data ->> 'id', ''));
   v_is_task boolean;
   v_poin    numeric;
@@ -431,15 +430,11 @@ declare
   v_catatan text;
 begin
   v_sess := public._kpi_require_session(p_token, array['Admin', 'Operator']);
-  v_role := v_sess ->> 'role';
 
   if v_id = '' then
     raise exception 'ID laporan wajib diisi.';
   end if;
   v_is_task := v_id like 'TSK%';
-  if v_role = 'Operator' and v_is_task then
-    raise exception 'Operator hanya dapat menyetujui laporan piket.';
-  end if;
 
   v_poin := public._kpi_parse_nilai(p_data -> 'poin', 'poin');
   v_has_cat := (p_data ? 'catatan')
@@ -487,7 +482,6 @@ set search_path = public, pg_temp
 as $$
 declare
   v_sess    jsonb;
-  v_role    text;
   v_item    jsonb;
   v_id      text;
   v_poin    numeric;
@@ -495,22 +489,11 @@ declare
   v_catatan text;
 begin
   v_sess := public._kpi_require_session(p_token, array['Admin', 'Operator']);
-  v_role := v_sess ->> 'role';
 
   if p_tasks is null
      or jsonb_typeof(p_tasks) <> 'array'
      or jsonb_array_length(p_tasks) = 0 then
     return public._kpi_all_data(p_token);
-  end if;
-
-  -- Operator hanya boleh menyetujui laporan piket; kalau ada ID TSK
-  -- menyelinap di payload, batalkan SELURUH operasi (atomik).
-  if v_role = 'Operator' and exists (
-    select 1
-    from jsonb_array_elements(p_tasks) as e(value)
-    where coalesce(e.value ->> 'id', '') like 'TSK%'
-  ) then
-    raise exception 'Operator hanya dapat menyetujui laporan piket.';
   end if;
 
   for v_item in select * from jsonb_array_elements(p_tasks) loop
